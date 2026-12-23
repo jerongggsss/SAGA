@@ -1,15 +1,11 @@
 # SAGA
 
-**Structured Academic Guidance & Assignments** · Open Source · UMS-Focused · Multi-Platform · AI-Powered
+**Structured Academic Guidance & Assignments** · Open Source · All Faculties · Multi-Platform · AI-Powered
 
-*Making AI work smarter for UMS students.*\
+*The ultimate time-saving AI workflow for university students.*\
 *Your academic work. Your AI. One structured workflow.*
 
-SAGA is an open-source, faculty-aware academic AI framework designed to help **Universiti Malaysia Sabah (UMS)** students complete academic work through structured AI skills, academic references, automated workflows, and optional external tool integrations.
-
-> **Status:** Early Concept · Phase 01 (Research & Survey Planning — framework not yet released)
->
-> **Notice:** Independent, student-led open-source initiative for Universiti Malaysia Sabah (UMS) students. SAGA is not officially affiliated with or endorsed by UMS unless formally approved later.
+SAGA is an open-source, faculty-aware academic AI framework built to help **university students across all faculties** save hours on coursework by turning assignments into structured AI skills, academic references, automated workflows, and optional external tool integrations.
 
 ## Contents
 
@@ -42,7 +38,7 @@ In day-to-day coursework, students frequently run into avoidable bottlenecks:
 
 These challenges multiply when coursework involves real-world deliverables such as software development, engineering designs, multi-member group collaboration, technical documentation, presentations, and video production.
 
-SAGA is being designed to bridge this gap with a ready-to-use, open-source framework that will help AI assistants analyse assignment requirements and coordinate the right academic references, reusable skills, structured workflows, and optional external tools.
+SAGA bridges this gap with a ready-to-use, open-source framework that cuts out repetitive busywork—helping AI assistants analyse assignment requirements, coordinate the right academic references, reusable skills, structured workflows, and optional external tools so students can focus on understanding and delivering high-quality work in a fraction of the time.
 
 ---
 
@@ -50,12 +46,13 @@ SAGA is being designed to bridge this gap with a ready-to-use, open-source frame
 
 ### Vision
 
-To make effective AI-assisted academic work accessible to every Universiti Malaysia Sabah (UMS) student, regardless of faculty, technical background, or prior AI experience.
+To make fast, effective AI-assisted academic work accessible to every university student, regardless of faculty, technical background, or prior AI experience.
 
 ### Mission
 
+- Dramatically reduce the time students spend on repetitive assignment setup, formatting, and coordination.
 - Simplify how students interact with AI for academic work.
-- Provide structured academic knowledge and reusable AI skills.
+- Provide structured academic knowledge and reusable AI skills across all disciplines.
 - Support different faculties and their distinct academic deliverables.
 - Automate repetitive academic workflows without removing student responsibility.
 - Integrate AI with external tools for practical academic production.
@@ -173,7 +170,7 @@ workspace/
 
 ## Research and Data Collection
 
-Before locking in the repository structure or building skills, **Phase 01** focuses on gathering real-world student insights through the planned **UMS Student Academic Workflow Survey** (Google Forms) across UMS faculties.
+Before locking in the repository structure or building skills, **Phase 01** focuses on gathering real-world student insights through the planned **Student Academic Workflow Survey** (Google Forms) across all faculties.
 
 > The Google Forms survey is currently in preparation. The official survey link will be published directly in this README once it goes live.
 
@@ -190,7 +187,7 @@ Before locking in the repository structure or building skills, **Phase 01** focu
 
 ### Six-Step Data Collection Plan
 
-1. Conduct the UMS Student Academic Workflow Survey across faculties.
+1. Conduct the Student Academic Workflow Survey across all faculties.
 2. Analyse responses by faculty and academic programme.
 3. Identify recurring academic workflows and shared deliverables.
 4. Collect voluntary, anonymised assignment examples separately (excluding student names, matric numbers, and any live examination materials).
@@ -209,7 +206,7 @@ The phased roadmap below outlines SAGA's planned progression from initial resear
 | `02` | Universal academic knowledge base | Planned |
 | `03` | Assignment analysis and rubric evaluation | Planned |
 | `04` | Individual and group workflows | Planned |
-| `05` | Software Engineering and technical skills *(initial technical pilot track)* | Planned |
+| `05` | Core discipline and technical skills | Planned |
 | `06` | Report and presentation production | Planned |
 | `07` | MCP and external integrations | Planned |
 | `08` | Multi-platform compatibility | Planned |
@@ -228,7 +225,7 @@ SAGA is being designed around responsible academic assistance rather than shortc
 - **End-to-end traceability** — Maintain clear traceability between technical implementation and written documentation.
 - **Student ownership and review** — Encourage students to understand, critique, and verify all generated work.
 - **Respect for group contributions** — Honour each group member's individual work and fair workload division.
-- **Compliance with university policy** — Follow applicable Universiti Malaysia Sabah (UMS) AI-use and academic integrity policies.
+- **Compliance with university policy** — Follow applicable institutional AI-use and academic integrity policies.
 - **Explicit user consent** — Require student approval before taking consequential external actions or connecting external tools.
 
 ---
@@ -245,7 +242,7 @@ As SAGA matures through its planned phases, the project aims to deliver:
 4. Faculty-aware assistance grounded in verified discipline needs.
 5. Optional MCP and external tool integrations for real academic deliverables.
 6. An approachable experience accessible to non-technical and technical students alike.
-7. A community-contributed ecosystem shaped collaboratively by UMS students across faculties.
+7. A community-contributed ecosystem shaped collaboratively across faculties.
 
 ### Core Philosophy
 
