@@ -1,0 +1,57 @@
+# SAGA Student Profile Template (Tier 1 — One-Time Setup)
+# Copy to outputs/state/student-profile.yaml (gitignored — stays strictly local).
+# Presentation/Canva preferences live separately in outputs/state/canva-preferences.yaml
+# (cloned from templates/canva-preferences.template.yaml on the first slide/pitch request).
+# Never commit personal student details or real matric numbers to version control.
+
+schema_version: "1.0"
+onboarding_completed: false
+
+# "placeholder" keeps [STUDENT_NAME]/[MATRIC_NO] for manual paste in Google Docs (safest)
+# "local" stores local autofill values only inside gitignored outputs/state/
+identity_mode: "placeholder" # placeholder | local
+
+identity:
+  student_name: "[STUDENT_NAME]"
+  matric_no: "[MATRIC_NO]"
+  university_name: "[UNIVERSITY_NAME]"
+  faculty_name: "[FACULTY_NAME]"
+  programme_name: "[PROGRAMME_NAME]"
+
+primary_report_editor: "google_docs" # google_docs | ms_word | markdown
+use_ums_fki_cover: true
+include_signature_col_when_required: true
+
+defaults:
+  language: "auto" # auto | en | bm | mixed
+  paper_size: "A4" # A4 | Letter-IEEE
+  citation_style: "APA7" # APA7 | IEEE | Harvard | BM-Footnote
+  include_ai_declaration_by_default: false
+
+# Configurable defaults (lecturer brief, rubric, or official template always overrides)
+document_style_defaults:
+  paper_size: "A4 (21.0 x 29.7 cm)"
+  margins: "1in"
+  font: "Times New Roman"
+  font_size_pt: 12
+  line_spacing: 1.5
+  body_alignment: "justified"
+  table_header_fill: "#E5E7EB"
+  table_body_fill: "#FFFFFF"
+  table_borders: "thin solid black (0.5 pt), no zebra striping"
+  allow_em_dash: false
+  allow_decorative_lines: false
+  allow_colored_banners: false
+  header_text: ""
+  footer_mode: "page_number_only"
+  toc_style: "table_based"
+  footnotes: false
+  auto_generate_cover_page: true
+  local_ums_header_dir: "images/"
+  default_slides_tool: "google_slides"
+
+local_tools:
+  report_tool: "Google Docs"
+  slide_tool: "Google Slides"
+  video_editor: "CapCut" # CapCut | Shotcut | Kdenlive | DaVinci Resolve | Other
+  screen_recorder: "OBS" # OBS | Built-in OS Recorder | Loom | Other

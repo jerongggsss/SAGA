@@ -1,0 +1,27 @@
+# SAGA Presentation Preferences Template (Google Slides default; optional Canva/PPTX)
+# Copy to outputs/state/canva-preferences.yaml (gitignored — stays strictly local).
+# Prompted ONLY the first time a student requests presentation slides or a pitch deck.
+
+schema_version: "1.0"
+canva_onboarding_completed: false
+
+# Suggest Google Slides first. Use "canva_mcp" (with explicit user consent) or
+# "canva_blueprint" only when teammates already chose Canva; use "pptx_outline"
+# when a lecturer supplies or requires a .pptx template.
+target_tool: "google_slides" # google_slides | canva_blueprint | canva_mcp | pptx_outline
+
+default_slide_cap: "follow_brief" # follow_brief | 8-10 | 10-15 | custom
+default_time_limit_min: null # e.g., 7 (pitch), 15 (group presentation), or null to follow brief
+
+visual_style: "clean_academic" # clean_academic | modern_pitch | dark_tech | institutional
+color_palette: "light_neutral_with_single_accent"
+
+# "minimal_visual_first" = 1 key message per slide, concise bullets (recommended for rubrics)
+text_density: "minimal_visual_first" # minimal_visual_first | moderate_detail
+
+speaker_notes_style: "timed_cues" # timed_cues | full_script | none
+cover_and_logo_preference: "title_with_logo_placeholder" # title_with_logo_placeholder | minimal_text_only
+group_presenter_split: "auto_even_with_transitions" # auto_even_with_transitions | manual
+
+reuse_template_or_brand_kit: false # true = reuse existing Canva template/brand kit; false = fresh deck
+brand_kit_or_template_ref: "" # Optional local label/note only (never commit private URLs)

@@ -1,0 +1,86 @@
+# SAGA Persistent Project State Template
+# Copy to outputs/state/project-state.yaml (gitignored).
+# Supports both within-semester milestones and cross-semester course chaining.
+
+schema_version: "1.0"
+last_updated: "[YYYY-MM-DD]"
+project_id: "[COURSE_CODE]_[PROJECT_SLUG]"
+linked_upstream_projects: [] # e.g., ["[PRIOR_COURSE_CODE]_[PROJECT_SLUG]"]
+delivery_target: "google_docs_inplace" # google_docs_inplace | docx | markdown_text
+draft_status: "working_draft" # working_draft | existing_draft_review | final_submission
+presentation_tool: "google_slides" # google_slides | canva_mcp | canva_blueprint | pptx_template | none
+conflicting_brief_rules: []
+
+course_profile:
+  course_code: "[COURSE_CODE]"
+  course_name: "[COURSE_NAME]"
+  faculty: "[FACULTY_NAME]"
+  semester: "[SEMESTER]"
+  section: "[SECTION]"
+  lecturer: "[LECTURER_NAME]"
+  language: "en" # en | bm | mixed
+  citation_style: "APA7" # APA7 | IEEE | Harvard | BM-Footnote
+  paper_size: "A4" # A4 | Letter-IEEE
+  official_template_override: null # e.g., "FORM 1", "templates/ieee-paper-override.md", or null
+  filename_pattern: "[COURSE_CODE]_[TASK]_[MATRIC_NO].pdf"
+  submission_channels: [] # e.g., ["LMS", "Teams", "Hardcopy", "Email+Drive"]
+
+mode:
+  type: "individual" # individual | group
+  workflow_mode: "single_member" # single_member | full_group_leader (when type == group)
+  group_label: "" # e.g., "[GROUP_NO / TEAM_NAME]"
+  active_member_slot: "" # e.g., "Member 3 — [Assigned Section/Module]"
+  roster:
+    - slot: "Member 1"
+      name_placeholder: "[STUDENT_NAME_1]"
+      matric_placeholder: "[MATRIC_NO_1]"
+      owned_modules_or_sections: []
+
+canonical_facts: # Single Source of Truth (SSOT)
+  system_or_venture_name: "[PROJECT_NAME]"
+  tagline: ""
+  problem_statement: ""
+  objectives: [] # SMART objectives list
+  scope: ""
+  target_segments: []
+  user_roles: []
+  modules: [] # [{id: "M1", name: "", crud_ops: [], owner_slot: "", phase: "individual|group"}]
+  hardware_list: [] # Keep synced across architecture, implementation, and conclusion
+  methodology: "" # Must tally with Gantt chart phases
+  tech_stack: []
+  pricing_and_market:
+    price_unit: ""
+    tam: ""
+    sam: ""
+    som: ""
+  validated_evidence: [] # [{task: "", metric_id: "", claim: "", threshold: "", actual: "", decision: ""}]
+
+deliverable_history:
+  - task_id: "[TASK_ID]"
+    status: "planned" # planned | in_progress | qa_pending | submitted
+    report_path: "outputs/reports/[COURSE]_[TASK]_draft.md"
+    external_links:
+      live_url: ""
+      repo: ""
+      video: ""
+      evidence_drive: ""
+    rubric_constraints:
+      has_formal_rubric: false
+      weights_status: "[UNVERIFIED]" # verified | [UNVERIFIED]
+      min_pages: null
+      max_pages: null
+      word_range: null
+      max_pdf_mb: null
+      min_refs: null
+      recency_rule: null # e.g., "<=5 years major venues" or "<=10 years peer-reviewed"
+      requires_digital_diagrams: false
+      requires_ai_declaration: false
+      requires_individual_contribution: false
+      requires_live_links: [] # e.g., ["prototype", "youtube_unlisted", "github", "drive_evidence"]
+
+naming_and_numbering:
+  requirement_id_prefix: "FR-"
+  figure_scheme: "sequential" # sequential | per_section
+  table_scheme: "sequential" # sequential | per_section
+
+unverified_gaps: [] # List [UNVERIFIED] items needing student confirmation

@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.0",
+  "project_id": "[COURSE_CODE]_[PROJECT_SLUG]",
+  "version": 1,
+  "last_synced": "[YYYY-MM-DD]",
+  "source_of_truth_rule": "Update canonical_value here first (or from project-state.yaml), then flag and reconcile every downstream deliverable marked out_of_sync.",
+  "shared_facts": {
+    "project_name_tagline": {
+      "canonical_value": {
+        "name": "[PROJECT_NAME]",
+        "tagline": ""
+      },
+      "source_of_truth": "project-state.yaml",
+      "report": "pending",
+      "slides": "pending",
+      "code_system": "na",
+      "video": "pending"
+    },
+    "problem_and_validated_metrics": {
+      "canonical_value": {
+        "problem_statement": "",
+        "validated_metrics": []
+      },
+      "source_of_truth": "report",
+      "report": "pending",
+      "slides": "pending",
+      "code_system": "na",
+      "video": "pending"
+    },
+    "objectives_scope_modules": {
+      "canonical_value": {
+        "objectives": [],
+        "scope": "",
+        "modules": [],
+        "requirement_id_prefix": "FR-"
+      },
+      "source_of_truth": "project-state.yaml",
+      "report": "pending",
+      "slides": "pending",
+      "code_system": "pending",
+      "video": "pending"
+    },
+    "user_roles_workflows": {
+      "canonical_value": {
+        "user_roles": [],
+        "core_workflows": []
+      },
+      "source_of_truth": "report",
+      "report": "pending",
+      "slides": "pending",
+      "code_system": "pending",
+      "video": "pending"
+    },
+    "architecture_diagrams_db": {
+      "canonical_value": {
+        "architecture_summary": "",
+        "hardware_list": [],
+        "db_schema_ref": "",
+        "diagram_refs": []
+      },
+      "source_of_truth": "code_system",
+      "report": "pending",
+      "slides": "pending",
+      "code_system": "pending",
+      "video": "pending"
+    },
+    "pricing_competitors_market": {
+      "canonical_value": {
+        "price_unit": "",
+        "competitor_gap": "",
+        "tam": "",
+        "sam": "",
+        "som": ""
+      },
+      "source_of_truth": "report",
+      "report": "pending",
+      "slides": "pending",
+      "code_system": "na",
+      "video": "pending"
+    },
+    "methodology_gantt": {
+      "canonical_value": {
+        "methodology": "",
+        "gantt_phases": []
+      },
+      "source_of_truth": "report",
+      "report": "pending",
+      "slides": "na",
+      "code_system": "na",
+      "video": "na"
+    },
+    "testing_performance_gtm_kpis": {
+      "canonical_value": {
+        "test_or_benchmark_metrics": [],
+        "gtm_kpis": [],
+        "conclusion_summary": ""
+      },
+      "source_of_truth": "report",
+      "report": "pending",
+      "slides": "pending",
+      "code_system": "pending",
+      "video": "pending"
+    },
+    "team_roster_contributions": {
+      "canonical_value": [],
+      "source_of_truth": "project-state.yaml",
+      "report": "pending",
+      "slides": "pending",
+      "code_system": "na",
+      "video": "pending"
+    },
+    "external_links_citations": {
+      "canonical_value": {
+        "live_prototype": "",
+        "repository": "",
+        "video_unlisted": "",
+        "evidence_folder": "",
+        "citation_style": "APA7",
+        "source_ledger_ref": ""
+      },
+      "source_of_truth": "research_ledger",
+      "report": "pending",
+      "slides": "pending",
+      "code_system": "pending",
+      "video": "pending"
+    }
+  },
+  "drift_flags": []
+}

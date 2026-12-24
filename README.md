@@ -11,6 +11,7 @@ SAGA is an open-source, faculty-aware academic AI framework built to help **univ
 
 - [Project Background](#project-background)
 - [Vision and Mission](#vision-and-mission)
+- [Current Repository Index](#current-repository-index)
 - [Planned Student Workflow](#planned-student-workflow)
 - [Planned Core Architecture](#planned-core-architecture)
 - [Proposed Faculty-Aware Support](#proposed-faculty-aware-support)
@@ -60,17 +61,32 @@ To make fast, effective AI-assisted academic work accessible to every university
 
 ---
 
+## Current Repository Index
+
+> **Project Update:** Phase 01 (the Google Forms survey) is **skipped for now**. SAGA's initial **`P0` + `P1` skill pack**, shared standards, templates, and chat/app-first routers are now drafted from anonymized coursework workflow analysis (`P2` discipline-specific packs remain deferred).
+
+| Path | Purpose |
+| --- | --- |
+| [SAGA.md](SAGA.md) | Master platform-neutral router for chat/app-first sessions (Claude app, Codex, Google Antigravity) |
+| [AGENTS.md](AGENTS.md) · [CLAUDE.md](CLAUDE.md) | Thin platform adapters delegating to `SAGA.md` |
+| [skills/](skills/) | Modular `P0` + `P1` academic skills (`onboarding`, `analyzer`, `report-builder`, `preflight-qa`, `canva-deck-builder`, `deliverable-sync`, `video-demo-planner`, `research-synthesizer`) |
+| [references/](references/) | Shared UMS/FKI standards (configurable style defaults + auto-generated front page), anti-trap rubric checks, citation rules, and app-first handoff guide |
+| [templates/](templates/) | Reusable monochrome auto cover page, [IEEE 2-column override](templates/ieee-paper-override.md), student profile, [presentation preferences](templates/canva-preferences.template.yaml) (Google Slides default; Canva optional), chained project state, 10-point sync manifest, group-slot, and opt-in AI-declaration + Q&A templates |
+| [.gitignore](.gitignore) | Privacy guardrails keeping private coursework, local profiles, `images/`, `workspace/`, and `outputs/` out of Git |
+
+---
+
 ## Planned Student Workflow
 
-The 7-step flow below illustrates the **planned** end-to-end student journey once SAGA is built and released (not yet implemented during Phase 01):
+The 7-step flow below illustrates the end-to-end student journey (with the initial `P0` + `P1` chat/app workflow now drafted in [SAGA.md](SAGA.md) and [skills/](skills/)):
 
-1. **Install the repository** — Open a preferred AI environment and instruct it to set up SAGA using the official GitHub repository link (`https://github.com/jerongggsss/SAGA`).
-2. **Upload assignment materials** — Place assignment briefs, rubrics, lecture notes, references, and supporting files into the local workspace.
-3. **Automatic assignment analysis** — AI identifies the assignment type, faculty context, deliverables, assessment requirements, and technical dependencies.
-4. **Select relevant capabilities** — AI loads the appropriate skills, references, and workflows.
-5. **Connect external tools when needed** — AI identifies relevant MCP integrations and applications, then asks for the student's permission before connecting.
-6. **Execute the assignment workflow** — AI assists with research, writing, programming, technical development, documentation, presentations, and other required work.
-7. **Evaluate and prepare deliverables** — AI checks the work against the assignment instructions and rubric, then prepares outputs for student review.
+1. **Load SAGA in your AI app** — Open **Claude app**, **Codex**, or **Google Antigravity** with SAGA loaded (`https://github.com/jerongggsss/SAGA`).
+2. **Upload assignment materials** — Upload assignment briefs, rubrics, lecture notes, or prior drafts directly in chat (or place them in a local `workspace/`).
+3. **One-time preferences & gated analysis** — SAGA pauses at the **Pause-and-Ask Gate** on zero-prompt uploads, runs skip-safe profile/presentation preference intake with **targeted lazy & chunked reading**, then analyzes deliverables, formatting overrides (auto-generated standard front page, configurable A4 defaults), rubric hard gates, conflicting brief rules, and chained project memory.
+4. **Select relevant skills** — AI loads the matching skills from `skills/`, shared `references/`, and `templates/` only for confirmed deliverables (strict opt-in; no unsolicited side files).
+5. **Connect external tools only with consent** — Defaults to local-first, low-token handoffs (**Google Docs**, **Google Slides** default, optional **Canva**, **CapCut / OBS / open-source video editors**), asking explicit student permission before invoking optional MCP integrations.
+6. **Execute & keep deliverables synced** — Generates confirmed files under `outputs/` (supporting Individual, Single-Member Group Slot with `[TBD - waiting for <Member/Part> to complete]`, and Leader Integration modes), preserving real signed rosters/figures and maintaining opt-in `project-state.yaml`/SSOT sync across Report ↔ Slides ↔ Code ↔ Video.
+7. **Run pre-flight QA before submission** — Audits deliverables against the rubric, style defaults, conflict/packaging checks, and common submission traps before local export.
 
 ---
 
@@ -122,11 +138,12 @@ In both tracks, AI is intended to act strictly as a workflow assistant and group
 
 External integrations are **planned** as optional extensions selected according to assignment needs, AI platform compatibility, and explicit user permission:
 
-- **Canva** — Presentation design, infographics, and visual materials.
-- **PowerPoint / Slides** — Presentation creation and slide production.
+- **Google Docs (A4 PDF export)** — Default local-first report editing with configurable monochrome defaults, auto cover page (local `images/` header), and clean final export with pre-export A4 verification.
+- **Google Slides (default) / Canva (optional)** — Google Slides-ready outline/blueprint handoff by default; optional consent-based Canva connector or Canva blueprint when the team already uses Canva.
+- **CapCut / OBS / Open-Source Video Editors (Shotcut, Kdenlive, DaVinci Resolve)** — Primary local-first workflow for assembling student self-recorded videos at the brief's exact duration/format using opt-in SAGA scripts, shot lists, and `.srt` captions.
+- **PowerPoint (`.pptx`)** — Slide outline fallback where the brief or lecturer template requires PowerPoint.
 - **GitHub** — Source code management, project collaboration, and version control.
-- **Remotion** — Programmatic educational and presentation videos.
-- **HyperFrames** — Automated video presentation workflows.
+- **Remotion / HyperFrames** — Optional for programmatic explainer videos where appropriate.
 - **AutoCAD & other technical tools** — Technical drawing and engineering workflows where supported.
 
 ---
@@ -135,19 +152,19 @@ External integrations are **planned** as optional extensions selected according 
 
 SAGA's underlying academic knowledge, skill specifications, and workflow definitions are intended to remain platform-independent wherever possible, with platform-specific setup guides planned for major AI environments:
 
-- **Claude** — Claude Skills and Model Context Protocol (MCP).
-- **Google Antigravity** — Agent skills and development workflows.
-- **ChatGPT** — Supported project instructions, uploaded files, and connected applications.
-- **Gemini** — Compatible instructions and supported tool integrations.
+- **Claude (Claude app)** — `CLAUDE.md` → `SAGA.md`, portable skills, and optional Model Context Protocol (MCP).
+- **Codex** — `AGENTS.md` → `SAGA.md` and direct `outputs/` auto-creation.
+- **Google Antigravity** — `SAGA.md`, agent skills, and chat/app-first workflows.
+- **ChatGPT & Gemini** — Compatible instructions and uploaded project files.
 
 ---
 
 ## Planned Student Workspace Layout
 
-Once SAGA is implemented, each student is expected to work inside a structured local workspace directory (this folder structure is **proposed** and is not yet present in this repository):
+Students can work inside a structured local `workspace/` directory—or directly in chat/app sessions (Claude app, Codex, Google Antigravity) where SAGA creates only the needed `outputs/` subfolders on demand at the session root (see [references/platform-app-guide.md](references/platform-app-guide.md)):
 
 ```text
-workspace/
+workspace/                    # (Optional local input root; chat/app sessions write to outputs/ directly)
 ├── assignments/
 ├── rubrics/
 ├── lecture-materials/
@@ -157,22 +174,24 @@ workspace/
 ├── source-code/
 ├── technical-files/
 └── outputs/
+    ├── state/
+    ├── research/
     ├── reports/
     ├── presentations/
     ├── diagrams/
     ├── code/
-    └── videos/
+    ├── videos/
+    ├── templates/
+    └── submissions/
 ```
 
-**Privacy by design:** Students always choose which materials to place in their local workspace. The planned workspace is designed to stay private by default, excluded from Git repository commits, and never automatically shared with other students.
+**Privacy by design:** Students always choose which materials to place locally. Root [.gitignore](.gitignore) excludes private coursework directories, local analysis folders, `images/`, `workspace/`, `outputs/`, and local profiles so personal student data stays out of Git by default.
 
 ---
 
 ## Research and Data Collection
 
-Before locking in the repository structure or building skills, **Phase 01** focuses on gathering real-world student insights through the planned **Student Academic Workflow Survey** (Google Forms) across all faculties.
-
-> The Google Forms survey is currently in preparation. The official survey link will be published directly in this README once it goes live.
+> **Status Update:** Phase 01 (the Google Forms survey) is **skipped for now**. Rather than waiting on survey collection, SAGA's initial `P0` + `P1` skill pack in [skills/](skills/) was designed from an anonymized empirical analysis of real university coursework workflows. The multi-faculty survey below remains available for a later expansion phase.
 
 ### Survey Focus Areas
 
@@ -202,11 +221,11 @@ The phased roadmap below outlines SAGA's planned progression from initial resear
 
 | Phase | Milestone | Stage |
 | --- | --- | --- |
-| `01` | Research and Google Forms survey | Current / Next Step |
-| `02` | Universal academic knowledge base | Planned |
-| `03` | Assignment analysis and rubric evaluation | Planned |
-| `04` | Individual and group workflows | Planned |
-| `05` | Core discipline and technical skills | Planned |
+| `01` | Research and Google Forms survey | Skipped for now (replaced by anonymized workflow analysis) |
+| `02` | Universal academic knowledge base & shared templates | Initial pack drafted (`references/`, `templates/`) |
+| `03` | Assignment analysis, onboarding, reporting & pre-flight QA (`P0`) | Initial pack drafted (`skills/`) |
+| `04` | Individual, group slot, sync, presentation, video & research workflows (`P1`) | Initial pack drafted (`skills/`) |
+| `05` | Core discipline and technical skills (`P2` packs) | Next / Deferred |
 | `06` | Report and presentation production | Planned |
 | `07` | MCP and external integrations | Planned |
 | `08` | Multi-platform compatibility | Planned |
@@ -254,7 +273,7 @@ As SAGA matures through its planned phases, the project aims to deliver:
 
 ### Contributing
 
-SAGA is currently in **Phase 01 (Research & Survey Planning)**. Formal contribution guidelines and repository templates will be published once Phase 01 survey findings establish the initial project structure and priority faculty tracks.
+SAGA has drafted its initial **`P0` + `P1` core skill pack** in [skills/](skills/) alongside shared [references/](references/), [templates/](templates/), and chat/app-first routers ([SAGA.md](SAGA.md)). Formal contribution guidelines and `P2` discipline packs will follow after testing the core workflow.
 
 ### License
 

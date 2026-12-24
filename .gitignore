@@ -1,0 +1,27 @@
+# SAGA — Privacy & Workspace Exclusions
+# Private student coursework, empirical analysis, and generated outputs MUST stay out of Git.
+
+# Private local coursework & local-only analysis
+FKI ASSIGNMENT/
+.saga-local/
+
+# Local official university header/logo assets (keep out of public commits)
+images/
+
+# Student runtime workspace & chat/app-generated outputs
+workspace/
+outputs/
+
+# Local profiles, secrets & overrides
+*.local.*
+student-profile.yaml
+canva-preferences.yaml
+.env
+.env.*
+
+# Common OS & editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
