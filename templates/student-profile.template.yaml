@@ -25,7 +25,7 @@ include_signature_col_when_required: true
 defaults:
   language: "auto" # auto | en | bm | mixed
   paper_size: "A4" # A4 | Letter-IEEE
-  citation_style: "APA7" # APA7 | IEEE | Harvard | BM-Footnote
+  citation_style: "Harvard" # Harvard | APA7 | IEEE | BM-Footnote
   include_ai_declaration_by_default: false
 
 # Configurable defaults (lecturer brief, rubric, or official template always overrides)
@@ -34,17 +34,18 @@ document_style_defaults:
   margins: "1in"
   font: "Times New Roman"
   font_size_pt: 12
+  heading_font_size_pt: 12
   line_spacing: 1.5
   body_alignment: "justified"
-  table_header_fill: "#E5E7EB"
+  table_header_fill: "#FFFFFF"
   table_body_fill: "#FFFFFF"
   table_borders: "thin solid black (0.5 pt), no zebra striping"
   allow_em_dash: false
   allow_decorative_lines: false
   allow_colored_banners: false
   header_text: ""
-  footer_mode: "page_number_only"
-  toc_style: "table_based"
+  footer_mode: "page_number_bottom_center"
+  toc_style: "native_auto"
   footnotes: false
   auto_generate_cover_page: true
   local_ums_header_dir: "images/"

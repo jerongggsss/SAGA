@@ -7,7 +7,7 @@
 > - **Local header image (`images/`):** When generating local `.docx` files, check `images/` locally for the official UMS header image and embed it centered (~40–50% page width). Keep `[UMS_OFFICIAL_LOGO_PLACEHOLDER]` with a 1-line manual insert hint when `images/` is missing/empty or when editing in plain Google Docs/chat output. Never commit `images/` to Git.
 > - **Preserve-on-update rule:** When checking/updating an existing draft, NEVER overwrite real signed teammate rosters, embedded handwritten signatures, or real figures—only fix wrong-course headers, literal placeholders, and duplicate cover pages.
 > - **Missing details:** Ask the student to fill in any missing roster/title/lecturer fields using clean bracketed placeholders—never invent names, matric numbers, or dates.
-> - **Page setup:** Set page size to **A4 (`21.0 x 29.7 cm`)**, white background, black borders, and **suppress page numbering on Page 1** (`Different first page`).
+> - **Page setup & typography:** **A4 (`21.0 x 29.7 cm`)** with **`1 in` (`2.54 cm`) margins**, white background, black borders; **Times New Roman `12 pt` solid black (`#000000`) everywhere—including all headings and title lines** (hierarchy via **Bold**, numbering, capitalization; no larger heading sizes unless the brief specifies); `1.5` line spacing and Justified body text outside narrow table cells; **all-white tables** (`#FFFFFF` header and body, **Bold** black `12 pt` header text, thin solid black `0.5 pt` borders, zero grey shading/zebra striping, rows not split across pages). **Header blank**; footer contains **only** the native bottom-center page number, with **`Different first page`** enabled so Page 1 is unnumbered. Use a **native auto-updating Table of Contents** (real Heading 1–3 styles) in the report body, not a hardcoded static TOC table.
 
 ---
 
@@ -61,7 +61,7 @@
 | **[ASSIGNMENT_TITLE]**<br>*[PROJECT_SUBTITLE — remove if unused]* |
 | :---: |
 
-(*Format above as a 1×1 full-width table with thin solid black border and generous vertical cell padding.*)
+(*Format above as a 1×1 full-width all-white table with thin `0.5 pt` solid black border, bold black `12 pt` Times New Roman text, row set not to split across pages, and generous vertical cell padding.*)
 
 ### Optional Video / Demo Link Box *(Remove if not required)*
 
@@ -122,3 +122,13 @@
 
 **PREPARED FOR:** `[LECTURER_NAME]`
 **SUBMISSION DATE:** `[SUBMISSION_DATE]`
+
+---
+
+## Post-Cover Report Style Reminder (Default; Brief Always Overrides)
+
+- **Header:** blank on all pages. **Footer:** bottom-center native page number only, Times New Roman `12 pt` black, `Different first page` enabled.
+- **Report TOC:** native auto-updating Table of Contents (`Insert → Page elements → Table of contents`) built from real Heading 1–3 styles, refreshed with **`↻`** after final edits. No hardcoded static TOC table unless the brief specifically asks.
+- **Citations:** **Harvard** default when the brief is silent; lock one style per document (brief override wins).
+- **Tables:** all-white headers and bodies, **Bold** black `12 pt` Times New Roman header text, thin `0.5 pt` black borders, no split rows, column widths preventing mid-word wrapping.
+- **Body text:** Times New Roman `12 pt` black, `1.5` line spacing, Justified; no em-dashes, decorative lines, colored banners, or default footnotes.

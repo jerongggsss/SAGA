@@ -19,7 +19,7 @@ course_profile:
   section: "[SECTION]"
   lecturer: "[LECTURER_NAME]"
   language: "en" # en | bm | mixed
-  citation_style: "APA7" # APA7 | IEEE | Harvard | BM-Footnote
+  citation_style: "Harvard" # Harvard | APA7 | IEEE | BM-Footnote
   paper_size: "A4" # A4 | Letter-IEEE
   official_template_override: null # e.g., "FORM 1", "templates/ieee-paper-override.md", or null
   filename_pattern: "[COURSE_CODE]_[TASK]_[MATRIC_NO].pdf"

@@ -51,12 +51,27 @@ Keep AI token usage low and student ownership high by generating compact, struct
 
 | Deliverable | Primary Student Tool | SAGA Low-Token Handoff |
 | --- | --- | --- |
-| **Written Reports** | **Google Docs** *(default; `.docx` or `.md`/copy-paste when requested)* | Generate clean Google Docs-ready Markdown (or `.docx` when requested/supported, or copy-paste text in free web chats) with an auto-generated UMS/FKI cover page (`templates/ums-fki-cover-page.md`) + explicit **A4 (`21.0 x 29.7 cm`)** pre-export checklist. Polish layout locally in Google Docs. |
+| **Written Reports** | **Google Docs** *(default; `.docx` or `.md`/copy-paste when requested)* | Generate clean Google Docs-ready Markdown (or `.docx` when requested/supported, or copy-paste text in free web chats) with an auto-generated UMS/FKI cover page (`templates/ums-fki-cover-page.md`), native auto-updating TOC, and explicit **A4 (`21.0 x 29.7 cm`)** pre-export checklist. Polish layout locally in Google Docs. |
 | **Presentations / Pitch Decks** | **Google Slides** *(default; Canva or PowerPoint `.pptx` when required)* | Suggest **Google Slides** by default with a concise slide outline + speaker notes. Switch to **Canva MCP** only with explicit student consent (or low-token Markdown Canva blueprint fallback when teammates already chose Canva); use **PowerPoint `.pptx`** when the brief provides/requires it. |
 | **Demo / Pitch Videos (Brief Duration/Format)** | **Self-recorded footage + CapCut / OBS / Shotcut / Kdenlive / DaVinci Resolve** | Student records authentic screen/voice walkthrough; SAGA generates timed script, shot list, overlay cues, `.srt` captions, and step-by-step local editing checklist only when requested or brief-mandated. |
 | **Code / Technical Files** | Local runtime / GitHub | Generate **only** when brief mandates executable code/SQL; include custom-branding & AI-transparency defense notes. |
 
-## 4. Explicit Permission & Privacy Rules
+## 4. Live-Document Integrity & Automation Cleanup (Google Docs / `.docx`)
+
+- **One live source of truth:** Once editing begins, keep one live document; never paste an older draft back over a cleaned doc.
+- **Preserve real content:** Every update pass must preserve existing Page 1 signed rosters, embedded handwritten signatures, and existing figures/diagrams.
+- **Post-automation verification:** After automated edits/image insertions, verify `0` leftover `[ANCHOR_*]` tokens, `0` stray non-Times New Roman fonts (including inside table XML), `0` collapsed single-line code/JSON boxes, and that the embedded figure count matches captions/list. Remind the user to clear temporary `tmp-img-*` Drive files if any were created.
+
+## 5. Pre-Submission Visual & Access Checklist (End of Google Docs / `.docx` Polish)
+
+- Confirm `File → Page setup → A4 (21.0 x 29.7 cm)` and `1 in` (`2.54 cm`) margins.
+- Confirm native **Bottom-Center Page Numbers** (`Insert → Page elements → Page numbers`) with **Different first page** checked; header must be blank.
+- Click **Refresh (`↻`)** on the native **Table of Contents** (`Insert → Page elements → Table of contents`) after final edits so headings and page numbers match rendered pages.
+- Check table wrapping (no mid-word breaks, no split rows, no broken checkboxes) and hardcopy legibility of wide screenshots/tables.
+- Test every external Google Drive/Sheets/prototype link in an **incognito window** (`Anyone with the link → Viewer`) so evaluators never hit "Request access".
+- Verify hard gates (minimum page count, abstract word cap, PDF size cap), cross-deliverable number tally (Report ↔ Slides ↔ Video ↔ Code), and strip browser download suffixes like `(1)` / `(2)` from submission filenames.
+
+## 6. Explicit Permission & Privacy Rules
 
 - **Always ask student approval** before connecting or invoking external MCP integrations (e.g., Canva, Google Drive) or performing external write actions.
 - Keep `FKI ASSIGNMENT/`, `.saga-local/`, `images/`, `workspace/`, and `outputs/` strictly private and excluded via `.gitignore`.

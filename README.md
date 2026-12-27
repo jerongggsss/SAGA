@@ -82,11 +82,11 @@ The 7-step flow below illustrates the end-to-end student journey (with the initi
 
 1. **Load SAGA in your AI app** — Open **Claude app**, **Codex**, or **Google Antigravity** with SAGA loaded (`https://github.com/jerongggsss/SAGA`).
 2. **Upload assignment materials** — Upload assignment briefs, rubrics, lecture notes, or prior drafts directly in chat (or place them in a local `workspace/`).
-3. **One-time preferences & gated analysis** — SAGA pauses at the **Pause-and-Ask Gate** on zero-prompt uploads, runs skip-safe profile/presentation preference intake with **targeted lazy & chunked reading**, then analyzes deliverables, formatting overrides (auto-generated standard front page, configurable A4 defaults), rubric hard gates, conflicting brief rules, and chained project memory.
+3. **One-time preferences & gated analysis** — SAGA pauses at the **Pause-and-Ask Gate** on zero-prompt uploads, runs skip-safe profile/presentation preference intake with **targeted lazy & chunked reading**, then analyzes deliverables, exact brief/rubric section outlines (including single-PDF briefs with embedded rubrics), formatting overrides (auto-generated standard front page, configurable A4 defaults), rubric hard gates, conflicting brief rules, and chained project memory.
 4. **Select relevant skills** — AI loads the matching skills from `skills/`, shared `references/`, and `templates/` only for confirmed deliverables (strict opt-in; no unsolicited side files).
 5. **Connect external tools only with consent** — Defaults to local-first, low-token handoffs (**Google Docs**, **Google Slides** default, optional **Canva**, **CapCut / OBS / open-source video editors**), asking explicit student permission before invoking optional MCP integrations.
 6. **Execute & keep deliverables synced** — Generates confirmed files under `outputs/` (supporting Individual, Single-Member Group Slot with `[TBD - waiting for <Member/Part> to complete]`, and Leader Integration modes), preserving real signed rosters/figures and maintaining opt-in `project-state.yaml`/SSOT sync across Report ↔ Slides ↔ Code ↔ Video.
-7. **Run pre-flight QA before submission** — Audits deliverables against the rubric, style defaults, conflict/packaging checks, and common submission traps before local export.
+7. **Run pre-flight QA before submission** — Audits deliverables against the rubric, anti-bloat/section-fidelity rules, style defaults, conflict/packaging checks, live-doc/automation cleanup, visual/access checks, and common submission traps before local export.
 
 ---
 
@@ -138,7 +138,7 @@ In both tracks, AI is intended to act strictly as a workflow assistant and group
 
 External integrations are **planned** as optional extensions selected according to assignment needs, AI platform compatibility, and explicit user permission:
 
-- **Google Docs (A4 PDF export)** — Default local-first report editing with configurable monochrome defaults, auto cover page (local `images/` header), and clean final export with pre-export A4 verification.
+- **Google Docs (A4 PDF export)** — Default local-first report editing with configurable monochrome defaults (A4, `1 in` margins, Times New Roman `12 pt` black everywhere incl. headings, `1.5` justified, all-white tables, Harvard default citation, native auto-updating TOC, blank header, bottom-center page number with `Different first page`), auto cover page (local `images/` header), and clean final export with pre-export A4 verification.
 - **Google Slides (default) / Canva (optional)** — Google Slides-ready outline/blueprint handoff by default; optional consent-based Canva connector or Canva blueprint when the team already uses Canva.
 - **CapCut / OBS / Open-Source Video Editors (Shotcut, Kdenlive, DaVinci Resolve)** — Primary local-first workflow for assembling student self-recorded videos at the brief's exact duration/format using opt-in SAGA scripts, shot lists, and `.srt` captions.
 - **PowerPoint (`.pptx`)** — Slide outline fallback where the brief or lecturer template requires PowerPoint.

@@ -1,6 +1,6 @@
 ---
 name: saga-onboarding-profile
-description: Run compact, skip-safe student profile setup, first-time presentation preference intake (Google Slides default; optional Canva/PPTX), and Tier 3 per-assignment quick checks only when needed—never auto-interrogate on a zero-prompt file drop.
+description: Run compact, skip-safe student profile setup, first-time presentation preference intake (Google Slides default; optional Canva/PPTX), and Tier 3 per-assignment quick checks only when needed - never auto-interrogate on a zero-prompt file drop.
 ---
 
 # SAGA Onboarding & Preference Intake (`P0`)
@@ -40,7 +40,7 @@ Ask **only missing fields** in one compact, grouped message. State clearly at th
 1. **Identity mode:** Keep safe placeholders (`[STUDENT_NAME]`, `[MATRIC_NO]`) for manual paste in Google Docs (`identity_mode: placeholder`, *default*), or store local autofill values in gitignored `outputs/state/` (`local`)?
 2. **Institution & faculty:** Default university/faculty/programme (or keep placeholders)?
 3. **Language & editor:** Auto-match brief language *(default: EN)* and `primary_report_editor: google_docs` with A4 export *(default)*, or MS Word / Markdown?
-4. **Citation, cover & style defaults:** Fallback citation style (`APA 7th` default; brief always overrides), `use_ums_fki_cover: true`, `auto_generate_cover_page: true`, `local_ums_header_dir: "images/"`, `default_slides_tool: "google_slides"`, `include_signature_col_when_required: true`, and configurable `document_style_defaults` (A4, 1 in margins, Times New Roman 12 pt, 1.5 spacing, justified body, monochrome tables, blank header, page-number-only footer, table-based TOC, no em-dashes/decorative lines/colored banners, footnotes off by default)?
+4. **Citation, cover & style defaults:** Fallback citation style (**Harvard** default; brief always overrides), `use_ums_fki_cover: true`, `auto_generate_cover_page: true`, `local_ums_header_dir: "images/"`, `default_slides_tool: "google_slides"`, `include_signature_col_when_required: true`, and configurable `document_style_defaults` (A4 `21.0 x 29.7 cm`, `1 in` margins, Times New Roman `12 pt` solid black everywhere including all headings, `1.5` line spacing, justified body, all-white tables with bold black header text and thin black `0.5 pt` borders, blank header, bottom-center native page-number-only footer with Different first page, native auto-updating TOC, no em-dashes/decorative lines/colored banners, footnotes off by default)?
 
 ### 2. Tier 2 — First-Time Presentation Preferences *(Ask ONLY on a confirmed first slide/pitch request when `canva_onboarding_completed: false`)*
 

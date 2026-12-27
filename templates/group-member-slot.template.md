@@ -19,10 +19,10 @@
 ## Shared Project Constants (Read-Only in Single-Member Mode)
 
 - **Canonical System / Project Name:** `[PROJECT_NAME]`
-- **Locked Citation Style:** `[APA7 / IEEE / Harvard / BM-Footnote]`
+- **Locked Citation Style:** `[Harvard (default) / APA7 / IEEE / BM-Footnote]`
 - **Locked Requirement ID Prefix:** `[FR-01 .. FR-NN]`
 - **Locked Figure / Table Numbering:** `[Sequential: Figure 1..N / Table 1..N]`
-- **Cover Page & TOC:** Maintained in shared Google Doc using `templates/ums-fki-cover-page.md` (A4 setup).
+- **Cover Page & TOC:** Maintained in shared Google Doc using `templates/ums-fki-cover-page.md` (A4 `21.0 x 29.7 cm`, `1 in` margins, Times New Roman `12 pt` everywhere incl. headings, all-white tables, native auto-updating TOC, blank header, bottom-center page number with `Different first page`).
 
 <!-- SAGA_LOCKED_END: SHARED_METADATA -->
 

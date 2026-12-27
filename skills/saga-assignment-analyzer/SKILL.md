@@ -1,6 +1,6 @@
 ---
 name: saga-assignment-analyzer
-description: Parse uploaded briefs, rubrics, templates, or drafts in targeted chunks after the Pause-and-Ask Gate is confirmed, extracting deliverables, formatting defaults/overrides, rubric hard gates, conflicting brief rules, and group boundaries into opt-in state files.
+description: Parse uploaded briefs (including single-PDF briefs that bundle the task, report outline, and rubric), rubrics, templates, or drafts in targeted chunks after the Pause-and-Ask Gate is confirmed, extracting deliverables, exact required section structure, formatting defaults/overrides, rubric hard gates, conflicting brief rules, and group boundaries into opt-in state files.
 ---
 
 # SAGA Assignment Analyzer (`P0`)
@@ -36,20 +36,27 @@ Resolve output root per `references/platform-app-guide.md` (`workspace/outputs/`
 ## Workflow Steps
 
 1. **Confirm Scope & Read in Chunks:** Apply the `SAGA.md` Section 0 Gate; after the reply, read only the relevant brief/rubric pages first, then the attached draft in chunks. Never dump whole folders.
-2. **Detect Mode, Draft State & Conflicts:**
-   - Identify **Individual vs. Group**, **fresh start vs. existing draft attached**, **standalone vs. chained** continuation, rubric present vs. missing, and **listed deliverables** (report / slides / video).
+2. **Single-PDF Brief + Embedded Rubric + Built-In Outline Parsing:**
+   - Many university assignments arrive as a **single PDF** that already bundles all three elements: (1) task description/deliverables, (2) the exact required report outline/section list (e.g., Abstract, Introduction, Methodology, Results, Conclusion, Appendices), and (3) the marking rubric/criteria table.
+   - Always scan through the **full** brief PDF (in safe chunks if long) to locate embedded rubrics, section lists, formatting tables, and page/word gates **before** declaring a rubric missing or inventing a generic report outline.
+   - **Mirror the PDF's exact section structure verbatim** as the report skeleton—use the exact sections and sequence listed in the brief/rubric; do not invent alternative chapter structures when the brief already lists them.
+   - **Resolve brief contradictions early:** flag internal contradictions inside the brief (dual course codes, conflicting submission times across pages, conflicting video durations/formats) before drafting so the student can confirm which rule wins.
+3. **Detect Mode, Draft State & Conflicts:**
+   - Identify **Individual vs. Group**, **fresh start vs. existing draft attached**, **standalone vs. chained** continuation, rubric present vs. missing, and **listed deliverables** (report / slides / video), plus the exact brief-listed section order.
    - Flag **conflicting brief rules** (dual course codes, conflicting submission times/deadlines, or conflicting video lengths/formats) and ask which rule wins before finalizing.
    - Note official overrides (`FORM 1`, IEEE 2-column via `templates/ieee-paper-override.md`, lab sheet) and language (`EN`/`BM`/mixed).
-3. **Detect Chained Assignment Memory:**
+   - **Chained exact-ID rule:** when continuing an earlier assignment/proposal/SRS, copy exact schema/table/column names, requirement IDs, and NFR definitions verbatim from the upstream doc and flag upstream typos rather than silently renaming them.
+4. **Detect Chained Assignment Memory:**
    - Only if continuation is confirmed, check `outputs/state/` for matching course/project/system names (supporting within-semester and cross-semester chains).
    - If an upstream state exists, add it to `linked_upstream_projects` and inherit `canonical_facts` so the student does not re-upload baseline briefs.
    - If no upstream state exists, ask for the missing prior report/decisions instead of inventing prior titles, scope, or `FR-xx` IDs; mark unresolved assumptions `[UNVERIFIED]`.
-4. **Extract Verified Requirements vs. AI Recommendations:**
-   - **Formatting, Packaging & Overrides:** Extract page size (`A4 21.0 x 29.7 cm` vs. `Letter-IEEE`), configurable `document_style_defaults` unless overridden, language, citation style, exact submission filename pattern, **PDF file-size cap** (e.g., `≤ 10 MB`), **submission channels** (LMS, LMS + MS Teams hashtags, LMS + email + Drive, hybrid softcopy + hardcopy), **exact ZIP trees**, and any official cover/template override.
+5. **Extract Verified Requirements vs. AI Recommendations:**
+   - **Formatting, Packaging & Overrides:** Extract page size (`A4 21.0 x 29.7 cm` vs. `Letter-IEEE`), configurable `document_style_defaults` unless overridden (all-12 pt Times New Roman incl. headings, 1.5 justified, all-white tables, Harvard default citation, native auto-updating TOC, blank header, bottom-center page number with Different first page), the exact brief-listed section outline, language, citation style, exact submission filename pattern, **PDF file-size cap** (e.g., `≤ 10 MB`), **submission channels** (LMS, LMS + MS Teams hashtags, LMS + email + Drive, hybrid softcopy + hardcopy), **exact ZIP trees**, and any official cover/template override.
    - **Rubric Criteria, Recency & Hard Gates:** Extract exact criteria, weights, and hard gates (min/max pages, Abstract/Exec Summary word caps, minimum references + **recency/venue rules**, digital diagram `×2` weights, non-overlapping member modules, live URLs, AI Use Declaration, Individual Contribution Statement).
-   - **Missing Rubric Rule:** If no formal rubric was uploaded, set `has_formal_rubric: false`, `weights_status: "[UNVERIFIED]"`, and create a brief-inferred checklist with **zero invented weights**.
-5. **Map Group Boundaries:** For group assignments, list **Shared/Locked sections** vs. **Role-Scoped Member Slots** (module-based, analytical-role, competitor/channel/interview-quota, or chapter-based) and note the student's assigned part when they are a group member.
-6. **Write Opt-In State Artifacts:** Only when confirmed/needed, update `outputs/state/project-state.yaml`, optional `outputs/state/tally-manifest.json`, and optional `outputs/submissions/[TASK]_brief-breakdown.md`, keeping **Verified Brief Requirements** separate from **AI Workflow Recommendations**.
+   - **Missing Rubric Rule:** Only if the full brief PDF (including any embedded rubric pages) has been scanned and still shows no formal rubric, set `has_formal_rubric: false`, `weights_status: "[UNVERIFIED]"`, and create a brief-inferred checklist with **zero invented weights**.
+   - **Methodology ↔ Instrument tally:** When a brief specifies a questionnaire, test protocol, or appendix instrument, record exact item count, response scale, task list, and scoring formula so the methods section can tally 1:1.
+6. **Map Group Boundaries:** For group assignments, list **Shared/Locked sections** vs. **Role-Scoped Member Slots** (module-based, analytical-role, competitor/channel/interview-quota, or chapter-based) and note the student's assigned part when they are a group member.
+7. **Write Opt-In State Artifacts:** Only when confirmed/needed, update `outputs/state/project-state.yaml`, optional `outputs/state/tally-manifest.json`, and optional `outputs/submissions/[TASK]_brief-breakdown.md`, keeping **Verified Brief Requirements** separate from **AI Workflow Recommendations**.
 
 ## Hard Stops & Academic Integrity
 

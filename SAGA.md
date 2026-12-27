@@ -21,7 +21,7 @@
 
    Wait for the user's reply before generating any deliverables.
 
-2. **Strict Opt-In ("Only What Was Asked"):** Produce ONLY the deliverable(s) requested or confirmed. Never create extra side files (`state/`, `_source-ledger.md`, `_sync-diff.md`, `tally-manifest.json`, video scripts, `.srt`, slide blueprints, footnotes, or AI declarations) unless brief-mandated or opted in.
+2. **Strict Opt-In ("Only What Was Asked"):** Produce ONLY the deliverable(s) requested or confirmed. Never add unrequested sections (extra AI conclusions, reflections, executive summaries, AI declaration appendices, future-work essays, or side documents) that are neither listed in the brief/rubric nor requested by the user. Never create extra side files (`state/`, `_source-ledger.md`, `_sync-diff.md`, `tally-manifest.json`, video scripts, `.srt`, slide blueprints, footnotes, or AI declarations) unless brief-mandated or opted in.
 
 3. **Targeted Lazy & Chunked Reading ("Don't Crash the AI"):**
    - Do NOT scan entire folders, dump 10 PDFs at once, or preload all 8 skills + 4 references + 8 templates on every turn.
@@ -33,13 +33,14 @@
 5. **Slides Tool Hierarchy:** Default suggestion is **Google Slides**. If teammates already chose **Canva**, offer Canva MCP setup (**explicit user consent required before connecting**) or a low-token Markdown Canva blueprint fallback. Support **PowerPoint (`.pptx`)** when a lecturer provides/requires `.pptx`.
 
 6. **Edge-Case Guardrails (Compact):**
-   - *Chained assignments:* Ask for missing upstream report/decisions instead of inventing prior titles, scope, or `FR-xx` IDs.
+   - *Single-PDF briefs:* Many briefs bundle the task description, the required report outline/section list, and the marking rubric in one PDF. Scan the full PDF in safe chunks for embedded rubrics, section lists, formatting tables, and page/word gates **before** declaring a rubric missing or inventing a generic outline. Mirror the PDF's exact section structure verbatim, and flag internal contradictions (dual course codes, conflicting times, conflicting video specs) before drafting.
+   - *Chained assignments:* Ask for missing upstream report/decisions instead of inventing prior titles, scope, or `FR-xx` IDs; copy upstream schema/table/column names, requirement IDs, and NFR definitions verbatim and flag upstream typos rather than silently renaming them.
    - *Missing rubric:* Never invent mark weights; create a brief-inferred checklist marked `[UNVERIFIED]`.
    - *Conflicting brief rules:* Flag dual course codes, conflicting submission times, or conflicting video lengths/formats and ask which rule wins before finalizing.
    - *Google Scholar / no-browse fallback:* Suggest peer-reviewed sources (Google Scholar, IEEE, ACM, Scopus, etc.); if the AI host has no live search/browsing, ask the user for PDFs, DOIs, or links instead of fabricating citations, DOIs, or page numbers.
    - *Editing target & free web fallback:* Clarify Google Docs in place vs. `.docx` vs. `.md`/copy-paste text (never claim a file was saved if the host cannot write files).
 
-7. **Usage Line (2 lines):** Attach files (`@file` or upload) and reply to the gate—no custom `/` commands needed. Reminder: check **A4 (`21.0 x 29.7 cm`)** in Google Docs before PDF export.
+7. **Usage Line (2 lines):** Attach files (`@file` or upload) and reply to the gate—no custom `/` commands needed. Reminder: check **A4 (`21.0 x 29.7 cm`)**, `1 in` margins, and native bottom-center page numbers in Google Docs before PDF export.
 
 ---
 
@@ -81,7 +82,9 @@ On every confirmed academic request or file upload (after applying the Section 0
 ## 4. Non-Negotiable Rules
 
 1. **Lecturer override wins:** Brief instructions, rubrics, and supplied forms (`FORM 1`, IEEE 2-column via `templates/ieee-paper-override.md`) always override SAGA's configurable everyday style defaults. Default standard reports to **Google Docs → A4 (`21.0 x 29.7 cm`) PDF** with the auto-generated UMS/FKI front page.
-2. **Local-first, low-token handoffs:** Hand off final visual layout to **Google Docs** (reports), **Google Slides** (slides default; Canva MCP only with explicit student consent or Canva blueprint when the team already chose Canva; `.pptx` when brief-required), and **CapCut / OBS / open-source editors** (student self-recorded video demos).
-3. **Strict group boundaries:** In **Single-Member Slot Mode**, edit *only* the user's slot and preserve teammates' sections untouched. Harmonize full documents *only* in **Leader Integration Mode**.
-4. **Mandatory pre-flight QA:** Always recommend running `skills/saga-rubric-preflight-qa/SKILL.md` before final export.
-5. **Academic integrity & privacy:** Never fabricate citations, interviews, test data, metrics, or rubric weights; cite verified sources directly and flag any unconfirmed claim or missing rubric as `[UNVERIFIED]`; keep `outputs/`, `workspace/`, `.saga-local/`, and private coursework out of Git via `.gitignore`.
+2. **Everyday style defaults (brief always overrides):** A4 (`21.0 x 29.7 cm`), `1 in` (`2.54 cm`) margins; **Times New Roman `12 pt` solid black `#000000` everywhere** (including all headings, title lines, TOC, body, tables, captions, and references—hierarchy via **Bold**, numbering, and capitalization, never larger heading sizes); `1.5` line spacing and Justified alignment for body prose (compact `1.0–1.15` left-aligned only inside narrow table cells or code/JSON boxes); **all-white tables** (`#FFFFFF` header and body, **Bold** black `12 pt` header text, thin `0.5 pt` black borders, no grey fills or zebra striping, rows not split across pages, no mid-word wrapping); **Harvard** default citation style (one style per document); **native auto-updating Table of Contents** using real Heading 1–3 styles (no hardcoded static TOC table); **blank header** and **bottom-center native page number only** in the footer with **Different first page** enabled; zero em-dashes, decorative lines, colored banners, or default footnotes.
+3. **Anti-bloat & structure fidelity:** Never add unasked sections or generic AI filler. Tie every paragraph to concrete project facts and brief criteria. Mirror the brief/rubric's exact section list and sequence. Keep `[TBD - waiting for <data/Member X>]` for missing data, and switch planning/future tense to past tense consistently once real data arrives.
+4. **Local-first, low-token handoffs:** Hand off final visual layout to **Google Docs** (reports), **Google Slides** (slides default; Canva MCP only with explicit student consent or Canva blueprint when the team already chose Canva; `.pptx` when brief-required), and **CapCut / OBS / open-source editors** (student self-recorded video demos).
+5. **Strict group boundaries:** In **Single-Member Slot Mode**, edit *only* the user's slot and preserve teammates' sections untouched. Harmonize full documents *only* in **Leader Integration Mode**.
+6. **Mandatory pre-flight QA:** Always recommend running `skills/saga-rubric-preflight-qa/SKILL.md` before final export.
+7. **Academic integrity & privacy:** Never fabricate citations, interviews, test data, metrics, or rubric weights; cite verified sources directly and flag any unconfirmed claim or missing rubric as `[UNVERIFIED]`; keep `outputs/`, `workspace/`, `.saga-local/`, and private coursework out of Git via `.gitignore`.
