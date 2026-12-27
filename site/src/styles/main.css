@@ -1,0 +1,318 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-height) + 20px);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--ink-primary);
+  background-color: var(--bg-paper);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  transition: background-color var(--dur-mid) var(--ease-out), color var(--dur-mid) var(--ease-out);
+}
+
+/* Skip link for keyboard accessibility (UI/UX Pro Max §1) */
+.skip-link {
+  position: fixed;
+  top: -120px;
+  left: 16px;
+  z-index: 1000;
+  padding: 12px 18px;
+  background: var(--ink-primary);
+  color: var(--bg-card);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--accent-vermilion);
+  transition: top var(--dur-fast) var(--ease-out);
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* Visible focus rings everywhere (WCAG 2.2 AA) */
+:where(a, button, summary, input, [tabindex]):focus-visible {
+  outline: 2.5px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+code,
+pre,
+kbd {
+  font-family: var(--font-mono);
+}
+
+/* Editorial container & section framing */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 3.2vw, 2.5rem);
+}
+
+.section {
+  position: relative;
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+  border-top: 1px solid var(--border-rule);
+  scroll-margin-top: calc(var(--nav-height) + 18px);
+}
+
+.section-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin-bottom: clamp(2rem, 4vw, 3.25rem);
+}
+
+@media (min-width: 900px) {
+  .section-header--split {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: end;
+    gap: 2.5rem;
+  }
+}
+
+.folio-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-vermilion);
+}
+
+.folio-tag::before {
+  content: '';
+  width: 22px;
+  height: 1.5px;
+  background: var(--accent-vermilion);
+  display: inline-block;
+}
+
+.section-title {
+  margin: 0.45rem 0 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: var(--ink-primary);
+}
+
+.section-title em {
+  font-style: italic;
+  color: var(--accent-vermilion);
+  font-weight: 500;
+}
+
+.section-lead {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 1.04rem;
+  color: var(--ink-secondary);
+  line-height: 1.65;
+}
+
+/* Primary & Secondary Editorial Buttons (min 44px touch target) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 46px;
+  padding: 0.68rem 1.3rem;
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-strong);
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+  white-space: nowrap;
+}
+
+.btn--primary {
+  background: var(--ink-primary);
+  color: var(--bg-card);
+  box-shadow: var(--shadow-offset-vermilion);
+}
+
+.btn--primary:hover {
+  transform: translate(-1.5px, -1.5px);
+  box-shadow: 6px 6px 0 var(--accent-vermilion);
+}
+
+.btn--primary:active {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 var(--accent-vermilion);
+}
+
+.btn--on-dark {
+  background: #f6f3ec;
+  color: #151a22;
+  border-color: #f6f3ec;
+  box-shadow: 4px 4px 0 var(--accent-vermilion);
+}
+
+.btn--on-dark:hover {
+  background: #ffffff;
+  color: #151a22;
+  transform: translate(-1.5px, -1.5px);
+  box-shadow: 6px 6px 0 var(--accent-vermilion);
+}
+
+.btn--on-dark:active {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 var(--accent-vermilion);
+}
+
+.btn--on-dark-secondary {
+  background: var(--bg-ink-panel-elevated);
+  color: var(--ink-on-dark);
+  border-color: rgba(244, 241, 234, 0.28);
+}
+
+.btn--on-dark-secondary:hover {
+  border-color: var(--ink-on-dark);
+  background: rgba(244, 241, 234, 0.1);
+}
+
+.btn--secondary {
+  background: var(--bg-card);
+  color: var(--ink-primary);
+  border-color: var(--border-rule);
+}
+
+.btn--secondary:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-subtle);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--ink-secondary);
+  border-color: transparent;
+  padding-inline: 0.85rem;
+}
+
+.btn--ghost:hover {
+  color: var(--ink-primary);
+  background: var(--bg-subtle);
+}
+
+/* Monospace inline path pill */
+.code-pill {
+  display: inline-block;
+  padding: 0.08rem 0.42rem;
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  color: var(--accent-cobalt);
+  background: var(--accent-cobalt-soft);
+  border: 1px solid var(--border-rule);
+  border-radius: var(--radius-xs);
+  overflow-wrap: anywhere;
+}
+
+/* Status badges (color + text/icon — never color alone) */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.58rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  border-radius: var(--radius-xs);
+  border: 1px solid currentColor;
+  white-space: nowrap;
+}
+
+.badge--p0 {
+  color: var(--accent-vermilion);
+  background: var(--accent-vermilion-soft);
+}
+
+.badge--p1 {
+  color: var(--accent-cobalt);
+  background: var(--accent-cobalt-soft);
+}
+
+.badge--verified {
+  color: var(--accent-verified);
+  background: var(--accent-verified-soft);
+}
+
+.badge--amber {
+  color: var(--accent-amber);
+  background: var(--accent-amber-soft);
+}
+
+/* SVG subtle pulse/flow animation (disabled under prefers-reduced-motion) */
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+.svg-flow {
+  stroke-dasharray: 5 5;
+  animation: dashFlow 1.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .svg-flow {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
